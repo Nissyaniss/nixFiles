@@ -68,6 +68,11 @@ in
           ];
         };
       };
+      LSP-Tinymist = {
+        settings = {
+          command = [ "${pkgs.tinymist}/bin/tinymist" ];
+        };
+      };
       LSP-json = { };
       LSP-typescript = { };
       LSP-yaml = { };
@@ -77,6 +82,7 @@ in
       LSP-lua = { };
       LSP-pylsp = { };
       LSP-ruff = { };
+      Typst = { };
       LSP-rust-analyzer = {
         settings = {
           command = [ "rust-analyzer" ];
