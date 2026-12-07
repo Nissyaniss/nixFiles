@@ -1,4 +1,10 @@
-{ pkgs, ... }: {
+{ pkgs, sources, ... }:
+let
+  metrolist_source = sources.Metrolist;
+
+  metrolist = pkgs.callPackage (metrolist_source + "/packaging/nix/package.nix") { release = builtins.fromJSON (builtins.readFile (metrolist_source + "/packaging/release.json")); };
+in
+{
   environment.systemPackages = with pkgs; [
     prismlauncher
     heroic
@@ -18,5 +24,6 @@
     dolphin-emu
     yt-dlp
     ffmpeg
+    metrolist
   ];
 }
