@@ -39,17 +39,17 @@
               command = [ "${pkgs.kdePackages.qtdeclarative}/bin/qmlls" ];
               selector = "source.qml";
             };
-            phpantom = {
-              enabled = true;
-              command = [ "${pkgs.phpantom-lsp}/bin/phpantom_lsp" ];
-              selector = "source.php";
-              settings.phpantom.formatting.command = [ "${pkgs.mago}/bin/mago" "format" ];
-            };
-            slint = {
-              enabled = true;
-              command = [ "${pkgs.slint-lsp}/bin/slint-lsp" ];
-              selector = "source.slint";
-            };
+            # phpantom = {
+            #   enabled = true;
+            #   command = [ "${pkgs.phpantom-lsp}/bin/phpantom_lsp" ];
+            #   selector = "source.php";
+            #   settings.phpantom.formatting.command = [ "${pkgs.mago}/bin/mago" "format" ];
+            # };
+            # slint = {
+            #   enabled = true;
+            #   command = [ "${pkgs.slint-lsp}/bin/slint-lsp" ];
+            #   selector = "source.slint";
+            # };
           };
         };
       };
