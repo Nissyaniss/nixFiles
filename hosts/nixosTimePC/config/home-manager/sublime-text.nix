@@ -81,7 +81,11 @@ in
       Nix = { };
       LSP-lua = { };
       LSP-pylsp = { };
-      LSP-ruff = { };
+      LSP-ruff = {
+        settings = {
+          server_path = "${pkgs.ruff}/bin/ruff";
+        };
+      };
       Typst = { };
       LSP-rust-analyzer = {
         settings = {
