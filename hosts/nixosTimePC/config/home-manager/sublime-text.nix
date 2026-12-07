@@ -1,6 +1,9 @@
 { pkgs
 , ...
 }:
+let
+  djlintPkgs = import (fetchTarball "https://github.com/r-ryantm/nixpkgs/archive/181d3c7cdf3cc2eacf86ac1b36a977015b91583e.tar.gz") { };
+in
 {
   local.sublime-text = {
     enable = true;
@@ -57,7 +60,14 @@
       LSP-bash = { };
       LSP-clangd = { };
       LSP-css = { };
-      LSP-html = { };
+      LSP-html = {
+        settings = {
+          command = [
+            "${djlintPkgs.djlint}/bin/djlint"
+            "--lsp"
+          ];
+        };
+      };
       LSP-json = { };
       LSP-typescript = { };
       LSP-yaml = { };
