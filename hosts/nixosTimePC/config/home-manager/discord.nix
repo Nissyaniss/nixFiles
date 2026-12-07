@@ -66,7 +66,6 @@ in
         viewIcons.enable = true;
         volumeBooster.enable = true;
         whoReacted.enable = true;
-        youtubeAdblock.enable = true;
         messageLogger.enable = true; # marked as equicord only but is not ?
       };
     };
