@@ -8,5 +8,6 @@
     ./graphics.nix
     ./waydroid.nix
     ./virtualisation.nix
+    ./keyboard.nix
   ];
 }
