@@ -111,8 +111,6 @@ in
                   "clippy::expect_used"
                   "-A"
                   "clippy::cast_lossless"
-                  "-A"
-                  "clippy::redundant_else"
                 ];
               };
             };
