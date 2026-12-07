@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
+import Quickshell.Wayland
 import "../common/arrows"
 import "./components"
 
@@ -19,6 +20,8 @@ Item {
     }
 
     PanelWindow {
+        WlrLayershell.layer: WlrLayer.Overlay
+
         anchors {
             top: true
             right: true

@@ -4,11 +4,13 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import QtQuick.Controls
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import "../common/arrows"
 
 PanelWindow {
     id: toplevel
 
+    WlrLayershell.layer: WlrLayer.Overlay
     implicitWidth: 600
     implicitHeight: 600
     focusable: true
@@ -17,6 +19,7 @@ PanelWindow {
 
     function activate(): void {
         toplevel.visible = !toplevel.visible;
+        focus.active = !focus.active
         search.text = "";
     }
 
@@ -31,7 +34,8 @@ PanelWindow {
     }
 
     HyprlandFocusGrab {
-        active: true
+        id: focus
+        active: false
         windows: [toplevel]
     }
 
