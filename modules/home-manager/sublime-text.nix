@@ -294,7 +294,7 @@ in
     # because otherwise it breaks sublime_merge_path
     home.activation = {
       removeSublimeCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run rm "${config.xdg.cacheHome}/sublime-text/Cache/Default/Startup.cache"
+        run rm -f "${config.xdg.cacheHome}/sublime-text/Cache/Default/Startup.cache"
       '';
     };
   });
