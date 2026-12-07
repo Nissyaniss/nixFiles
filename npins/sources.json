@@ -1,5 +1,21 @@
 {
   "pins": {
+    "Metrolist": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v14.1.0",
+      "revision": "411fe605776ef01889297f6ee71e9d78ec2620c0",
+      "url": "https://api.github.com/repos/MetrolistGroup/Metrolist/tarball/refs/tags/v14.1.0",
+      "hash": "sha256-J4TL/S026ViCy4ig90Jbm5Le0Tga7xRiz8V5a9pjXfU="
+    },
     "home-manager": {
       "type": "Git",
       "repository": {
@@ -9,9 +25,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "b787c48e2ec57a9d098f5c2721882a3bc1e16f97",
-      "url": "https://github.com/nix-community/home-manager/archive/b787c48e2ec57a9d098f5c2721882a3bc1e16f97.tar.gz",
-      "hash": "sha256-gyV7AtCwLnOImcrfSETP4J3Ie96bz19DY47B7m7Y3HM="
+      "revision": "f06f91ad43ac40f9919a32d671feff3777260870",
+      "url": "https://github.com/nix-community/home-manager/archive/f06f91ad43ac40f9919a32d671feff3777260870.tar.gz",
+      "hash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs="
     },
     "lazyvim-nix": {
       "type": "GitRelease",
@@ -24,10 +40,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v16.0.1",
-      "revision": "0281f0de388fd0cfce3004e1c5704fbe0835ce0b",
-      "url": "https://api.github.com/repos/pfassina/lazyvim-nix/tarball/refs/tags/v16.0.1",
-      "hash": "sha256-ir2bZRoAIkUx27rCiSRZCtTnrXNRmQr7De6aaZfTsHM="
+      "version": "v16.0.2",
+      "revision": "2140151dda35e82ab213bd0cb06dd3166802ac2d",
+      "url": "https://api.github.com/repos/pfassina/lazyvim-nix/tarball/refs/tags/v16.0.2",
+      "hash": "sha256-3xjrZJaP69pDDBUDSoVWdAFrPha6Uy1bYbeGNUrG6zc="
     },
     "nixcord": {
       "type": "Git",
@@ -38,32 +54,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "f28b0ff1bf049aba6aec995fce8498bc221a706c",
-      "url": "https://github.com/4evy/nixcord/archive/f28b0ff1bf049aba6aec995fce8498bc221a706c.tar.gz",
-      "hash": "sha256-L0Tirbo2/A+dE7w7GyMRvAKNs6Ja+hux0c3ySE/LVE8="
+      "revision": "39b57e5a10e2b808c84459c1091fc0935e0aec53",
+      "url": "https://github.com/4evy/nixcord/archive/39b57e5a10e2b808c84459c1091fc0935e0aec53.tar.gz",
+      "hash": "sha256-0Dp+AbGBVfrMje5TCYyfMOIQGVPCdTHp095FdQcy38A="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1107793.1d060086d60c/nixexprs.tar.xz",
-      "hash": "sha256-iNjybNORi/2+shilhMlkNr01UHWKOHRGzQyIyvobs9o="
-    },
-    "pear-desktop-nix": {
-      "type": "GitRelease",
-      "repository": {
-        "type": "GitHub",
-        "owner": "h-banii",
-        "repo": "pear-desktop-nix"
-      },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
-      "submodules": false,
-      "version": "3.12.0",
-      "revision": "72bfecfa93998121631bdab10217859127540f5c",
-      "url": "https://api.github.com/repos/h-banii/pear-desktop-nix/tarball/refs/tags/3.12.0",
-      "hash": "sha256-UOzIuG5wLAWkuGaK7ESuT1tARuAkGG5Bta8JW7KJcOM="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz",
+      "hash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4="
     },
     "stylix": {
       "type": "Git",
@@ -74,9 +74,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "3e27b6c499e507df6e3bb8eca3614f5c95e28140",
-      "url": "https://github.com/nix-community/stylix/archive/3e27b6c499e507df6e3bb8eca3614f5c95e28140.tar.gz",
-      "hash": "sha256-2pkE97wOXAYIn2/Nhs9y+iR0qVT+g/3UtukXdkywxXc="
+      "revision": "2cb86ec704362b44bac4e3659af05f0b7c875217",
+      "url": "https://github.com/nix-community/stylix/archive/2cb86ec704362b44bac4e3659af05f0b7c875217.tar.gz",
+      "hash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw="
     },
     "zen-browser-flake": {
       "type": "Git",
@@ -87,9 +87,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "3c9750e20fd25605fbd2f7a71253997cc45838c5",
-      "url": "https://github.com/0xc000022070/zen-browser-flake/archive/3c9750e20fd25605fbd2f7a71253997cc45838c5.tar.gz",
-      "hash": "sha256-5c93tSlnE1VVunrw3/Q75EayZLkMQmoUcNZv/1fXWKU="
+      "revision": "de14ed464de4f887db6b6679db3d3efa295deb41",
+      "url": "https://github.com/0xc000022070/zen-browser-flake/archive/de14ed464de4f887db6b6679db3d3efa295deb41.tar.gz",
+      "hash": "sha256-HJQuYdmG6HpYdDmbUQjkPBdJLsnGzzohZmCywgIcszI="
     }
   },
   "version": 8
