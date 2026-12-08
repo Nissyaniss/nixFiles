@@ -1,9 +1,5 @@
-{ pkgs, sources, ... }:
+{ pkgs, ... }:
 let
-  metrolist_source = sources.Metrolist;
-
-  metrolist = pkgs.callPackage (metrolist_source + "/packaging/nix/package.nix") { release = builtins.fromJSON (builtins.readFile (metrolist_source + "/packaging/release.json")); };
-
   # electron fuckass moment
   r2modman_override = pkgs.r2modman.override { electron = pkgs.electron_43; };
 in
@@ -27,7 +23,6 @@ in
     dolphin-emu
     yt-dlp
     ffmpeg
-    metrolist
     r2modman_override
 
     typst

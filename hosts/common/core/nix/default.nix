@@ -9,5 +9,6 @@
     ./programs.nix
     ./user.nix
     ./networking.nix
+    ./agenix.nix
   ];
 }

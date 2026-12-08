@@ -6,5 +6,6 @@
     ./sublime-merge.nix
     ./discord.nix
     ./thunar.nix
+    ./pear-desktop.nix
   ];
 }
