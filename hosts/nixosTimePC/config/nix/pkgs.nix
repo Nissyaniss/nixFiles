@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   # electron fuckass moment
-  r2modman_override = pkgs.r2modman.override { electron = pkgs.electron_43; };
+  r2modman_override = pkgs.r2modman.override { };
 in
 {
   environment.systemPackages = with pkgs; [
