@@ -12,6 +12,9 @@ Item {
     required property MprisPlayer player
     property int mprisX
 
+    property bool closeTimerActive: false
+    signal close
+
     x: mprisX * progress
     implicitHeight: main.implicitHeight
     visible: showMusicPopup || progressAnim.running
@@ -24,6 +27,20 @@ Item {
             spring: 10
             damping: 0.5
         }
+    }
+
+    Timer {
+        running: musicPopup.closeTimerActive
+        interval: 3000
+        onTriggered: {
+            musicPopup.closeTimerActive = false;
+            musicPopup.close();
+        }
+    }
+
+    HoverHandler {
+        id: mouse
+        onHoveredChanged: musicPopup.closeTimerActive = !mouse.hovered
     }
 
     PopupBackground {

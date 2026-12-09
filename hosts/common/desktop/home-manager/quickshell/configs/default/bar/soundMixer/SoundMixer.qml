@@ -20,12 +20,30 @@ Item {
     visible: showMixer || progressAnim.running
     opacity: Math.max(0, Math.min(1, progress))
 
+    signal close
+
+    property bool closeTimerActive: false
+
     Behavior on progress {
         SpringAnimation {
             id: progressAnim
             spring: 10
             damping: 0.5
         }
+    }
+
+    Timer {
+        running: soundMixer.closeTimerActive
+        interval: 3000
+        onTriggered: {
+            soundMixer.closeTimerActive = false;
+            soundMixer.close();
+        }
+    }
+
+    HoverHandler {
+        id: mouse
+        onHoveredChanged: soundMixer.closeTimerActive = !mouse.hovered
     }
 
     PopupBackground {

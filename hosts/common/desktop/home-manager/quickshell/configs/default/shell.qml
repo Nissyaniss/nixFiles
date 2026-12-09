@@ -59,6 +59,9 @@ PanelWindow {
         linkTracker: pipewireLinkTracker
         mixerX: bar.mixerX
         showMixer: bar.showMixer
+        onClose: {
+            bar.openPopup = "";
+        }
     }
 
     MprisPopup {
@@ -66,6 +69,10 @@ PanelWindow {
         player: shell.player
         mprisX: bar.mprisX
         showMusicPopup: bar.showMprisPopup
+        onClose: {
+            console.log(bar.openPopup);
+            bar.openPopup = "";
+        }
     }
 
     Launcher {
