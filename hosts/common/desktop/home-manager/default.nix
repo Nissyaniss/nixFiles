@@ -10,5 +10,6 @@
     ./user.nix
     ./keyring.nix
     ./xdg.nix
+    ./luciole.nix
   ];
 }

@@ -1,6 +1,6 @@
 { ... }: {
   local.thunar = {
-    enable = true;
+    enable = false; # testing luciole
     customActions."Open Wezterm Here" = {
       id = "terminal-here-1";
       command = "wezterm start --cwd %f";

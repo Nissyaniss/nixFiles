@@ -1,4 +1,8 @@
-{ ... }: {
+{ pkgs, sources, ... }:
+let
+  luciole = import sources.luciole { inherit pkgs; };
+in
+{
   xdg = {
     mimeApps = {
       enable = true;
@@ -23,6 +27,18 @@
         "x-scheme-handler/bitwarden" = "bitwarden.desktop";
         "x-scheme-handler/hydralauncher" = "hydralauncher.desktop";
         "application/json" = "sublime_text.desktop";
+      };
+    };
+
+    portal = {
+      enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        luciole.package
+      ];
+      config.common = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
       };
     };
 

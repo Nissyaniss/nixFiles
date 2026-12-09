@@ -45,6 +45,22 @@
       "url": "https://api.github.com/repos/pfassina/lazyvim-nix/tarball/refs/tags/v16.0.2",
       "hash": "sha256-3xjrZJaP69pDDBUDSoVWdAFrPha6Uy1bYbeGNUrG6zc="
     },
+    "luciole": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "luciole"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.0.0",
+      "revision": "71a267705fc84ca3274ff1704a4ba8a6385f5c08",
+      "url": "https://api.github.com/repos/noctalia-dev/luciole/tarball/refs/tags/v1.0.0",
+      "hash": "sha256-RG+wFLJzWI58MYYsb4v0D716NYIXMO8vHc/CYX0OqV0="
+    },
     "nixcord": {
       "type": "Git",
       "repository": {

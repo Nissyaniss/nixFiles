@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, sources, ... }:
+let
+  luciole = import sources.luciole { inherit pkgs; };
+in
 {
   environment.systemPackages = with pkgs; [
     bruno
@@ -33,5 +36,6 @@
     gcr_4
     element-desktop
     tutanota-desktop
+    luciole.package
   ];
 }
