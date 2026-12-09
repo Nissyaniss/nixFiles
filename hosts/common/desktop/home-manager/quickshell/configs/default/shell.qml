@@ -14,7 +14,8 @@ import "./lock"
 PanelWindow {
     id: shell
 
-    readonly property list<MprisPlayer> availablePlayers: Mpris.players.values
+    // excluding youtube ect
+    readonly property list<MprisPlayer> availablePlayers: Mpris.players.values.filter(p => !p.dbusName.includes("firefox.instance"))
     property MprisPlayer player: availablePlayers.find(p => p.isPlaying) ?? availablePlayers.find(p => p.canControl && p.canPlay) ?? null
 
     PwNodeLinkTracker {

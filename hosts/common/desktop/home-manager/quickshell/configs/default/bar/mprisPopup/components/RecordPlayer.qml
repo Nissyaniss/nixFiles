@@ -8,7 +8,6 @@ Item {
 
     width: 200
     height: 200
-    property bool isZenBrowser: false
     property int rotation: 0
     Timer {
         interval: 20
@@ -17,15 +16,10 @@ Item {
         onTriggered: {
             if (!recordPlayerContainer.player)
                 return;
-            if (recordPlayerContainer.rotation == 360 && recordPlayerContainer.isZenBrowser == false && recordPlayerContainer.player.isPlaying) {
+            if (recordPlayerContainer.rotation == 360 && recordPlayerContainer.player.isPlaying) {
                 recordPlayerContainer.rotation = 0;
-            } else if (recordPlayerContainer.isZenBrowser == false && recordPlayerContainer.player.isPlaying) {
-                recordPlayerContainer.rotation = recordPlayerContainer.rotation + 1;
-            }
-            if (recordPlayerContainer.player.desktopEntry == "zen" && recordPlayerContainer.player.isPlaying) {
-                recordPlayerContainer.isZenBrowser = true;
             } else if (recordPlayerContainer.player.isPlaying) {
-                recordPlayerContainer.isZenBrowser = false;
+                recordPlayerContainer.rotation = recordPlayerContainer.rotation + 1;
             }
         }
     }
@@ -38,13 +32,13 @@ Item {
         Image {
             id: image
             anchors.fill: parent
-            source: recordPlayerContainer.isZenBrowser ? "../assets/ZenLogo.svg" : (recordPlayerContainer.player ? recordPlayerContainer.player.trackArtUrl : "")
+            source: recordPlayerContainer.player ? recordPlayerContainer.player.trackArtUrl : ""
             asynchronous: true
             fillMode: Image.PreserveAspectCrop
         }
 
         Rectangle {
-            visible: !recordPlayerContainer.isZenBrowser
+            visible: true
             anchors.centerIn: parent
             width: 50
             height: 50
@@ -68,7 +62,7 @@ Item {
 
     Rectangle {
         id: tonearm
-        visible: !recordPlayerContainer.isZenBrowser
+        visible: true
         width: 8
         height: 100
         color: "#666666"

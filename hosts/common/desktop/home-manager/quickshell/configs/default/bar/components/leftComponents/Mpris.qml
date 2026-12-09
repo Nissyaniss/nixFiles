@@ -10,7 +10,7 @@ RightArrow {
     signal popupRequested(name: string)
     height: layoutRow.height
 
-    visible: player == null ? false : true
+    visible: player != null ? true : false
 
     Item {
         width: layoutRow.width
