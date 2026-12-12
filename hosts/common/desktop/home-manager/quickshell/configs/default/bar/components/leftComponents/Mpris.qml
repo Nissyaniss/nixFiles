@@ -10,7 +10,13 @@ RightArrow {
     signal popupRequested(name: string)
     height: layoutRow.height
 
-    visible: player != null ? true : false
+    visible: {
+        console.log(player.trackTitle);
+        if (player != null && player.trackTitle != "")
+            true;
+        else
+            false;
+    }
 
     Item {
         width: layoutRow.width
