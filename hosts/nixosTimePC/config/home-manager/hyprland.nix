@@ -39,6 +39,7 @@ in
         blueman-applet &
         element-desktop --hidden &
       ''
+      "pear-desktop"
     ];
 
     env = {

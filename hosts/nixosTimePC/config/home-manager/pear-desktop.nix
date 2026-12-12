@@ -1,6 +1,7 @@
 { lib
 , sources
 , osConfig
+, pkgs
 , ...
 }:
 let
@@ -23,6 +24,14 @@ in
 
   programs.pear-desktop = {
     enable = true;
+    package = (pkgs.pear-desktop.overrideAttrs {
+      src = pkgs.fetchFromGitHub {
+        owner = "Nissyaniss";
+        repo = "pear-desktop";
+        rev = "fix-maximize-hidden";
+        hash = "sha256-XpoJ6ry4zshZtfM4eCbhdT9IpyNZAhSPahgwDhVQZt4=";
+      };
+    });
     options = {
       likeButtons = "hide";
       removeUpgradeButton = true;
@@ -30,6 +39,7 @@ in
       startingPage = "Library";
       tray = true;
       overrideUserAgent = false;
+      appVisible = false;
     };
     plugins = {
       album-color-theme = {
@@ -38,6 +48,10 @@ in
       };
       ambient-mode = {
         enable = true;
+      };
+      disable-autoplay = {
+        enable = true;
+        applyOnce = true;
       };
       discord = {
         enable = true;
