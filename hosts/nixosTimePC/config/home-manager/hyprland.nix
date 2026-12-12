@@ -42,16 +42,6 @@ in
       "pear-desktop"
     ];
 
-    env = {
-      XCURSOR_SIZE = "24";
-      LIBVA_DRIVER_NAME = "nvidia";
-      XDG_SESSION_TYPE = "wayland";
-      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-      WLR_NO_HARDWARE_CURSORS = "1";
-      EDITOR = "subl";
-      TERM = "wezterm";
-    };
-
     monitors = [
       {
         output = "DP-1";

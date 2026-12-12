@@ -7,5 +7,6 @@
     ./discord.nix
     ./thunar.nix
     ./pear-desktop.nix
+    ./env.nix
   ];
 }
