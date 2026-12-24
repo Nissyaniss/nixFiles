@@ -73,7 +73,11 @@ in
           command = [ "${pkgs.tinymist}/bin/tinymist" ];
         };
       };
-      LSP-json = { };
+      "Pretty JSON" = {
+        settings = {
+          pretty_on_save = true;
+        };
+      };
       LSP-typescript = { };
       LSP-yaml = { };
       "Package Control" = { };
