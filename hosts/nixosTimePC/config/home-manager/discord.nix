@@ -13,9 +13,6 @@ in
 
   programs.nixcord = {
     enable = true;
-    discord.enable = false;
-
-    discord.vencord.enable = true;
 
     vesktop = {
       enable = true;
