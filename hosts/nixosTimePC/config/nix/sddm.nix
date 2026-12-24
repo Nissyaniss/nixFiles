@@ -16,6 +16,4 @@
       }
     ];
   };
-
-  services.displayManager.defaultSession = "hyprland";
 }
