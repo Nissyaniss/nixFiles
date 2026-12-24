@@ -19,7 +19,7 @@ let
 in
 {
   local.hyprland = {
-    enable = true;
+    enable = false;
 
     config = {
       general = {
@@ -65,7 +65,7 @@ in
       "SUPER + V" = dispatchers.window.fullscreen "maximized";
       "SUPER + L" = dispatchers.exec "loginctl lock-session";
       "SUPER + F" = dispatchers.exec "zen-beta";
-      "SUPER + SHIFT + S" = dispatchers.exec "grimblast copy area";
+      "SUPER + SHIFT + S" = dispatchers.exec "grim -g \"$(slurp)\" - | wl-copy -t image/png";
       "SUPER + T" = dispatchers.exec "wezterm";
       "SUPER + C" = dispatchers.window.close;
       "SUPER + LEFT" = dispatchers.focus.direction "left";

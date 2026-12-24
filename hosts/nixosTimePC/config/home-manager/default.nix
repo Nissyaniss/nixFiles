@@ -8,5 +8,6 @@
     ./thunar.nix
     ./pear-desktop.nix
     ./env.nix
+    ./niri.nix
   ];
 }
