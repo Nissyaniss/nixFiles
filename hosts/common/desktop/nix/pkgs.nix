@@ -1,13 +1,9 @@
-{ pkgs, sources, ... }:
-let
-  luciole = import sources.luciole { inherit pkgs; };
-in
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     bruno
     feishin
     wezterm
-    grimblast
     networkmanagerapplet
     playerctl
     alsa-utils
@@ -36,6 +32,7 @@ in
     gcr_4
     element-desktop
     tutanota-desktop
-    luciole.package
+    luciole
+    slurp
   ];
 }

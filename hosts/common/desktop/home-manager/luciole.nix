@@ -9,6 +9,7 @@ in
 
   programs.luciole = {
     enable = true;
+    # package = pkgs.luciole;
     settings = {
       browser = {
         show_hidden = true;
