@@ -11,7 +11,6 @@ in
       killall
       openssl
       jq
-      claude-code
       zip
       unzip
       npins
