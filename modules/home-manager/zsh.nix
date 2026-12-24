@@ -76,6 +76,11 @@ in
       default = true;
     };
 
+    neowofetch.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+    };
+
     carapace.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -98,6 +103,9 @@ in
         }
         // lib.optionalAttrs cfg.ripgrep.enable {
           grep = "rg";
+        }
+        // lib.optionalAttrs cfg.neowofetch.enable {
+          neofetch = "neowofetch";
         };
 
       siteFunctions = cfg.functions;
@@ -129,6 +137,7 @@ in
     programs.lsd.enable = cfg.lsd.enable;
     programs.bat.enable = cfg.bat.enable;
     programs.ripgrep.enable = cfg.ripgrep.enable;
+    programs.hyfetch.enable = cfg.neowofetch.enable;
 
     programs.zoxide = {
       enable = true;
