@@ -1,8 +1,4 @@
 { pkgs, ... }:
-let
-  # electron fuckass moment
-  r2modman_override = pkgs.r2modman.override { };
-in
 {
   environment.systemPackages = with pkgs; [
     prismlauncher
@@ -23,9 +19,8 @@ in
     dolphin-emu
     yt-dlp
     ffmpeg
-    r2modman_override
+    r2modman
 
     typst
-
   ];
 }
