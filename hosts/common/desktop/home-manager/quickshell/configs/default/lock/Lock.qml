@@ -17,7 +17,8 @@ Scope {
     Process {
         id: screenshotCommand
         running: false
-        command: ["sh", "-c", "for output in $(hyprctl monitors -j | jq -r '.[].name'); do grim -o \"$output\" \"$XDG_RUNTIME_DIR/lock_bg_$output.png\"; done"]
+        // for hyprland: hyprctl monitors -j
+        command: ["sh", "-c", "for output in $(niri msg -j outputs | jq -r '.[].name'); do grim -o \"$output\" \"$XDG_RUNTIME_DIR/lock_bg_$output.png\"; done"]
         onExited: {
             sessionLock.locked = true;
             pamContext.start();
