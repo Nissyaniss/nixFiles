@@ -3,7 +3,7 @@
   imports = [
     ./hardware.nix
     ../common/core/nix
-    # ./config/nix
+    ./config/nix
     ../../modules/nix
   ];
 
