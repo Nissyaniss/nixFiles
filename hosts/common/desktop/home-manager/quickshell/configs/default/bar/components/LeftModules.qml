@@ -17,7 +17,7 @@ Item {
         padding: 0
         spacing: -5
         PowerButton {}
-        HyprlandWorkspaces {}
+        // HyprlandWorkspaces {} // i dont use hyprland for now so
         Sound {
             id: mixer
             onPopupRequested: name => {
