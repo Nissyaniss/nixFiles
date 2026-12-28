@@ -7,7 +7,6 @@ in
     [
       fastfetch
       git
-      (python3.withPackages (ps: [ ps.psutil ]))
       killall
       openssl
       jq
