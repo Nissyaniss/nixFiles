@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [
-    ./hyprpaper
+    ./wpaperd
     ./quickshell
     ./wleave
     ./zen.nix
