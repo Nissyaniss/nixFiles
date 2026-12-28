@@ -9,5 +9,6 @@
     ./waydroid.nix
     ./virtualisation.nix
     ./keyboard.nix
+    ./agenix.nix
   ];
 }

@@ -1,8 +1,7 @@
 { ... }: {
   imports = [
-    "./nix.nix"
-    "./networking.nix"
-    "./ssh.nix"
-    "./user.nix"
+    ./nix.nix
+    ./networking.nix
+    ./user.nix
   ];
 }
