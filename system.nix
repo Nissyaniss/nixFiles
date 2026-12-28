@@ -21,4 +21,5 @@ let
 in
 {
   nixosTimePC = mkHost "x86_64-linux" "nixosTimePC";
+  server = mkHost "x86_64-linux" "server";
 }
