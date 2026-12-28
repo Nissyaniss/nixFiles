@@ -9,12 +9,6 @@
     alsa-utils
     sublime-merge
     sddm-astronaut
-    # kdePackages.dolphin
-    # kdePackages.qtsvg # for dolphin
-    # kdePackages.kio
-    # kdePackages.kio-fuse # to mount remote filesystems
-    # kdePackages.kio-extras # extra protocols support (sftp, fish and more)
-    # kdePackages.ark # for extract
     libnotify
     vlc
     eog
@@ -32,7 +26,6 @@
     gcr_4
     element-desktop
     tutanota-desktop
-    luciole
     slurp
   ];
 }

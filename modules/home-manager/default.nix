@@ -5,6 +5,5 @@
     ./sublime-merge
     ./lazyvim.nix
     ./hyprland.nix
-    ./thunar.nix
   ];
 }

@@ -1,7 +1,4 @@
-{ pkgs, sources, ... }:
-let
-  luciole = import sources.luciole { inherit pkgs; };
-in
+{ pkgs, ... }:
 {
   xdg = {
     mimeApps = {
@@ -34,7 +31,7 @@ in
       enable = true;
       extraPortals = [
         pkgs.xdg-desktop-portal-gtk
-        luciole.package
+        pkgs.luciole
       ];
       config.common = {
         default = [ "gtk" ];
