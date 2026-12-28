@@ -5,7 +5,7 @@ _: {
   programs.nm-applet.enable = true;
   programs.hyprland = {
     withUWSM = false;
-    enable = true;
+    enable = false;
   };
   programs.kdeconnect.enable = true;
   security.pam.services.quickshell = { };
