@@ -12,7 +12,7 @@ _: {
     };
   };
 
-  systemd.user.services.quickshell.Service.Environment = [
-    "QSG_RHI_BACKEND=vulkan"
-  ];
+  # systemd.user.services.quickshell.Service.Environment = [
+  #   "QSG_RHI_BACKEND=vulkan" # maybe the reason why sometimes the lock freezes
+  # ];
 }
