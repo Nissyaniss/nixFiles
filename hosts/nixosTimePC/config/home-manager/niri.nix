@@ -19,6 +19,9 @@
         fullscreen-backdrop-color = "transparent";
       };
       prefer-no-csd = { };
+      hotkey-overlay = {
+        skip-at-startup = { };
+      };
       binds = {
         "Super+T" = {
           _props.repeat = false;
@@ -41,7 +44,12 @@
         "XF86AudioPrev".spawn-sh = "playerctl previous";
         "Super+W".toggle-window-floating = { };
       };
-      input.focus-follows-mouse = { };
+      input = {
+        focus-follows-mouse = { };
+        keyboard = {
+          numlock = { };
+        };
+      };
       _children = [
         {
           output = {
