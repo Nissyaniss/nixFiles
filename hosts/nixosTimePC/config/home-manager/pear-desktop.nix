@@ -29,7 +29,7 @@ in
         owner = "Nissyaniss";
         repo = "pear-desktop";
         rev = "fix-maximize-hidden";
-        hash = "sha256-XpoJ6ry4zshZtfM4eCbhdT9IpyNZAhSPahgwDhVQZt4=";
+        hash = "sha256-BAhhgRYcBsvYvh09YSMThajezFUgqpYR4yIM7GGg2qM=";
       };
     });
     options = {
