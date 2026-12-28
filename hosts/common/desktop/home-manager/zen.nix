@@ -80,6 +80,7 @@ in
         "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = "return-youtube-dislikes";
         "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}" = "refined-github-";
         "ai-channel-blocker@aiblock.extension" = "ai-channel-blocker-for-youtube";
+        "agenticalert@agenticalert.download" = "agenticalert";
       };
     };
     profiles = {
