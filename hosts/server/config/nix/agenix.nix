@@ -6,5 +6,6 @@
   age.identityPaths = [ "/home/nissya/.ssh/id_ed25519" ];
 
   age.secrets.searxng-secret-key.file = ../../../../secrets/searxng-secret-key.age;
+  age.secrets.copyparty-nissya-password.file = ../../../../secrets/copyparty-nissya-password.age;
 }
 

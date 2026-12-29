@@ -5,4 +5,5 @@ in
 {
   "listenbrainz-token.age".publicKeys = [ nissya ];
   "searxng-secret-key.age".publicKeys = [ nissya-server ];
+  "copyparty-nissya-password.age".publicKeys = [ nissya-server ];
 }

@@ -16,6 +16,22 @@
       "url": "https://api.github.com/repos/ryantm/agenix/tarball/refs/tags/0.18.0",
       "hash": "sha256-/FjF9A8HVLVftjdmz1MPA2G0wSYWRaC628NTAsCqeyI="
     },
+    "copyparty": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "9001",
+        "repo": "copyparty"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.20.29",
+      "revision": "eac435cbaebd16624a1ba472ddb5e62fe5e1b38a",
+      "url": "https://api.github.com/repos/9001/copyparty/tarball/refs/tags/v1.20.29",
+      "hash": "sha256-6DeJ7dc+kq9wUP5J++NsNIzJtMEtStAiFuRwvq/EaHo="
+    },
     "home-manager": {
       "type": "Git",
       "repository": {
