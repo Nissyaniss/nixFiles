@@ -8,6 +8,8 @@
   ];
 
   services.copyparty = {
+    enable = true;
+
     settings = {
       # version control
       vc-url = "https://api.copyparty.eu/advisories"; # url to check
