@@ -1,0 +1,36 @@
+{ ... }: {
+  security.acme = {
+    acceptTerms = true;
+    defaults.email = "nissya@tutamail.com";
+  };
+
+  # template because i'm dumb
+  #
+  # virtualHosts."url" = {
+  #   enableACME = true; # Let's Encrypt
+  #   forceSSL = true;
+  #   http2 = true;
+
+  #   basicAuthFile = config.age.secrets."htpasswd".path; # generate using htpasswd then paste into agenix
+
+  #   locations."/" = {
+  #     proxyPass = "http://127.0.0.1:8888";
+  #     proxyWebsockets = true;
+  #   };
+  # };
+
+  services.nginx = {
+    enable = true;
+    recommendedProxySettings = true;
+    recommendedTlsSettings = true;
+
+    virtualHosts."search.shittydomain.company" = {
+      enableACME = true;
+      forceSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8888";
+      };
+    };
+  };
+}
