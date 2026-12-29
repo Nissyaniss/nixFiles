@@ -5,5 +5,6 @@
     ./user.nix
     ./services
     ./agenix.nix
+    ./programs.nix
   ];
 }
