@@ -18,7 +18,7 @@
 
       e2dsa = true;
       dedup = true;
-      shr = true;
+      shr = "/shares";
     };
 
     accounts = {
