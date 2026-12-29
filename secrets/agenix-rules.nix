@@ -4,5 +4,5 @@ let
 in
 {
   "listenbrainz-token.age".publicKeys = [ nissya ];
-  "searchxng-secret-key.age".publicKeys = [ nissya-server ];
+  "searxng-secret-key.age".publicKeys = [ nissya-server ];
 }
