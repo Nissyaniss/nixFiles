@@ -36,7 +36,7 @@ in
 
     torrentClients.qbittorrent = {
       enable = true;
-      password._secret = config.age.secrets.qbittorrent-pwd.path;
+      password._secret = config.age.secrets."nixflix/qbittorrent/password".path;
       serverConfig = {
         LegalNotice.Accepted = true;
         Preferences.WebUI = {
