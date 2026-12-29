@@ -55,10 +55,15 @@
       };
 
       basicAuthFile = config.age.secrets.app-for-my-mom-htpasswd.path;
+    };
 
-      extraConfig = ''
-        client_max_body_size 10g;
-      '';
+    virtualHosts."uptime.shittydomain.company" = {
+      enableACME = true;
+      forceSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:3001";
+      };
     };
   };
 }
