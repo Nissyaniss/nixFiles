@@ -1,4 +1,4 @@
-{ ... }: {
+{ config, ... }: {
   security.acme = {
     acceptTerms = true;
     defaults.email = "nissya@tutamail.com";
@@ -40,6 +40,21 @@
       locations."/" = {
         proxyPass = "http://127.0.0.1:3923";
       };
+
+      extraConfig = ''
+        client_max_body_size 10g;
+      '';
+    };
+
+    virtualHosts."facture.shittydomain.company" = {
+      enableACME = true;
+      forceSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:3000";
+      };
+
+      basicAuthFile = config.age.secrets.app-for-my-mom-htpasswd.path;
 
       extraConfig = ''
         client_max_body_size 10g;
