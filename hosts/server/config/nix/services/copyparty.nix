@@ -27,7 +27,7 @@
 
     volumes = {
       "/Nissya" = {
-        path = /mnt/copyparty;
+        path = "/mnt/copyparty";
         access = {
           rwmd = [ "nissya" ];
         };
