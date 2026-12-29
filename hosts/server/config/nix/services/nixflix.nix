@@ -150,10 +150,9 @@ in
       };
     };
 
-    # does not work ??
-    # pinchflat = {
-    #   enable = true;
-    #   secretsFile = config.age.secrets."nixflix/pinchflat/env".path;
-    # };
+    pinchflat = {
+      enable = true;
+      secretsFile = config.age.secrets."nixflix/pinchflat/env".path;
+    };
   };
 }
