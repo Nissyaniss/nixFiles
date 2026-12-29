@@ -54,9 +54,7 @@
         # === images ===
 
         # icons
-        "devicons".disabled = false;
-        "lucide".disabled = false;
-        "material icons".disabled = false;
+        # default
 
         # web
         "bing images".disabled = false; # default
