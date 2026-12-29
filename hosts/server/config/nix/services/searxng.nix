@@ -187,7 +187,7 @@
         limiter = true;
         public_instance = true;
         image_proxy = true;
-        secret_key = config.age.secrets.searchxng-secret-key.path;
+        secret_key = config.age.secrets.searxng-secret-key.path;
       };
     };
   };
