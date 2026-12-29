@@ -13,7 +13,7 @@
   home-manager.users.nissya = {
     imports = [
       ../../modules/home-manager
-      # ./config/home-manager
+      ./config/home-manager
       ../common/core/home-manager
     ];
   };
