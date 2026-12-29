@@ -7,4 +7,45 @@ in
   "searxng-secret-key.age".publicKeys = [ nissya-server ];
   "copyparty-nissya-password.age".publicKeys = [ nissya-server ];
   "app-for-my-mom-htpasswd.age".publicKeys = [ nissya-server ];
+
+  # === nixflix ===
+
+  # sonarr
+
+  "nixflix/sonarr/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/sonarr/password.age".publicKeys = [ nissya-server ];
+
+  # radarr
+
+  "nixflix/radarr/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/radarr/password.age".publicKeys = [ nissya-server ];
+
+  # lidarr
+
+  "nixflix/lidarr/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/lidarr/password.age".publicKeys = [ nissya-server ];
+
+  # prowlarr
+
+  "nixflix/prowlarr/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/prowlarr/password.age".publicKeys = [ nissya-server ];
+
+  # jellyfin
+
+  "nixflix/jellyfin/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/jellyfin/admin_password.age".publicKeys = [ nissya-server ];
+  "nixflix/jellyfin/nissya_password.age".publicKeys = [ nissya-server ];
+
+  # seer
+
+  "nixflix/seerr/api_key.age".publicKeys = [ nissya-server ];
+
+  # navidrome
+
+  "nixflix/navidrome/admin_password.age".publicKeys = [ nissya-server ];
+  "nixflix/navidrome/nissya_password.age".publicKeys = [ nissya-server ];
+
+  # pinchflat
+
+  "nixflix/pinchflat/env.age".publicKeys = [ nissya-server ];
 }
