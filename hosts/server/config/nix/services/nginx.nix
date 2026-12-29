@@ -32,5 +32,14 @@
         proxyPass = "http://127.0.0.1:8888";
       };
     };
+
+    virtualHosts."copyparty.shittydomain.company" = {
+      enableACME = true;
+      forceSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:3923";
+      };
+    };
   };
 }
