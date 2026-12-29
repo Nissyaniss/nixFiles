@@ -12,6 +12,11 @@
     group = "copyparty";
     mode = "0400";
   };
-  age.secrets.app-for-my-mom-htpasswd.file = ../../../../secrets/app-for-my-mom-htpasswd.age;
+  age.secrets.app-for-my-mom-htpasswd = {
+    file = ../../../../secrets/app-for-my-mom-htpasswd.age;
+    owner = "nginx";
+    group = "nginx";
+    mode = "0400";
+  };
 }
 
