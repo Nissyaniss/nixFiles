@@ -59,4 +59,8 @@
   # pinchflat
 
   age.secrets."nixflix/pinchflat/env".file = ../../../../secrets/nixflix/pinchflat/env.age;
+
+  # qbittorrent
+
+  age.secrets."nixflix/qbittorrent/password".file = ../../../../secrets/nixflix/qbittorrent/password.age;
 }

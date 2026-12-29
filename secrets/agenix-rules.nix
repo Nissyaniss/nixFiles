@@ -48,4 +48,8 @@ in
   # pinchflat
 
   "nixflix/pinchflat/env.age".publicKeys = [ nissya-server ];
+
+  # qbittorrent
+
+  "nixflix/qbittorrent/password.age".publicKeys = [ nissya-server ];
 }
