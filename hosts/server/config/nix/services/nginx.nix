@@ -2,6 +2,24 @@
   security.acme = {
     acceptTerms = true;
     defaults.email = "nissya@tutamail.com";
+
+    certs."shittydomain.company" = {
+      domain = "jellyfin.shittydomain.company";
+
+      webroot = "/var/lib/acme/acme-challenge";
+      group = "nginx";
+
+      extraDomainNames = [
+        "lidarr.shittydomain.company"
+        "navidrome.shittydomain.company"
+        "prowlarr.shittydomain.company"
+        "qbittorrent.shittydomain.company"
+        "radarr.shittydomain.company"
+        "seerr.shittydomain.company"
+        "sonarr.shittydomain.company"
+      ];
+    };
+
   };
 
   # template because i'm dumb
