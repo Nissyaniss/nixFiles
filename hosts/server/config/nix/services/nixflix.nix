@@ -153,6 +153,8 @@ in
     slskd = {
       enable = true;
 
+      vpn.enable = false; # because its true by default ?
+
       username = "admin";
       password._secret = config.age.secrets."nixflix/slskd/password".path;
       apiKey._secret = config.age.secrets."nixflix/slskd/api_key".path;
