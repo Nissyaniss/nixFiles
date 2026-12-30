@@ -52,4 +52,19 @@ in
   # qbittorrent
 
   "nixflix/qbittorrent/password.age".publicKeys = [ nissya-server ];
+
+  # slskd
+
+  "nixflix/slskd/password.age".publicKeys = [ nissya-server ];
+  "nixflix/slskd/api_key.age".publicKeys = [ nissya-server ];
+
+  # soulseek
+
+  "nixflix/soulseek/password.age".publicKeys = [ nissya-server ];
+
+  # aurral
+
+  "nixflix/aurral/api_key.age".publicKeys = [ nissya-server ];
+  "nixflix/aurral/admin_password.age".publicKeys = [ nissya-server ];
+  "nixflix/aurral/nissya_password.age".publicKeys = [ nissya-server ];
 }

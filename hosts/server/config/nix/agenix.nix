@@ -63,4 +63,19 @@
   # qbittorrent
 
   age.secrets."nixflix/qbittorrent/password".file = ../../../../secrets/nixflix/qbittorrent/password.age;
+
+  # slskd
+
+  age.secrets."nixflix/slskd/password".file = ../../../../secrets/nixflix/slskd/password.age;
+  age.secrets."nixflix/slskd/api_key".file = ../../../../secrets/nixflix/slskd/api_key.age;
+
+  # soulseek
+
+  age.secrets."nixflix/soulseek/password".file = ../../../../secrets/nixflix/soulseek/password.age;
+
+  # aurral
+
+  age.secrets."nixflix/aurral/api_key".file = ../../../../secrets/nixflix/aurral/api_key.age;
+  age.secrets."nixflix/aurral/admin_password".file = ../../../../secrets/nixflix/aurral/admin_password.age;
+  age.secrets."nixflix/aurral/nissya_password".file = ../../../../secrets/nixflix/aurral/nissya_password.age;
 }

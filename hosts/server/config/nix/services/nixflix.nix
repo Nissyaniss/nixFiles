@@ -150,6 +150,37 @@ in
       };
     };
 
+    slskd = {
+      enable = true;
+
+      username = "admin";
+      password._secret = config.age.secrets."nixflix/slskd/password".path;
+      apiKey._secret = config.age.secrets."nixflix/slskd/api_key".path;
+      settings.soulseek = {
+        username = "admin";
+        password._secret = config.age.secrets."nixflix/soulseek/password".path;
+      };
+    };
+
+
+    aurral = {
+      enable = true;
+
+      apiKey._secret = config.age.secrets."nixflix/aurral/api_key".path;
+      settings.users = {
+        admin = {
+          username = "Admin";
+          role = "admin";
+          password._secret = config.age.secrets."nixflix/aurral/admin_password".path;
+        };
+        nissya = {
+          username = "Nissya";
+          role = "user";
+          password._secret = config.age.secrets."nixflix/aurral/nissya_password".path;
+        };
+      };
+    };
+
     pinchflat = {
       enable = true;
       secretsFile = config.age.secrets."nixflix/pinchflat/env".path;
