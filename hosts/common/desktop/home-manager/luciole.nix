@@ -1,8 +1,10 @@
-{ sources, pkgs, ... }:
-let
-  luciole = import sources.luciole { inherit pkgs; };
-in
 {
+  sources,
+  pkgs,
+  ...
+}: let
+  luciole = import sources.luciole {inherit pkgs;};
+in {
   imports = [
     luciole.homeModule
   ];

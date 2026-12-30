@@ -1,5 +1,8 @@
-{ config, lib, ... }:
-let
+{
+  config,
+  lib,
+  ...
+}: let
   cfg = config.local.hyprland;
 
   monitorType = lib.types.submodule {
@@ -78,23 +81,21 @@ let
 
       flags = lib.mkOption {
         type = lib.types.attrsOf lib.types.anything;
-        default = { };
+        default = {};
       };
     };
   };
-
-in
-{
+in {
   options.local.hyprland = {
     enable = lib.mkEnableOption "Enable Hyprland";
     monitors = lib.mkOption {
       type = lib.types.listOf monitorType;
-      default = [ ];
+      default = [];
     };
 
     plugins = lib.mkOption {
       type = with lib.types; listOf (either package path);
-      default = [ ];
+      default = [];
     };
 
     config = lib.mkOption {
@@ -102,33 +103,33 @@ in
         options = {
           general = lib.mkOption {
             type = generalType;
-            default = { };
+            default = {};
           };
           decoration = lib.mkOption {
             type = decorationType;
-            default = { };
+            default = {};
           };
           input = lib.mkOption {
             type = inputType;
-            default = { };
+            default = {};
           };
         };
       };
-      default = { };
+      default = {};
     };
     binds = lib.mkOption {
       type = lib.types.attrsOf (lib.types.either lib.types.str bindsType);
-      default = { };
+      default = {};
     };
 
     exec-once = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ ];
+      default = [];
     };
 
     env = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
-      default = { };
+      default = {};
     };
   };
 
@@ -138,7 +139,8 @@ in
       inherit (cfg) enable;
       inherit (cfg) plugins;
       settings = {
-        monitor = map
+        monitor =
+          map
           (monitor: {
             _args = [
               {
@@ -154,22 +156,32 @@ in
           inherit (cfg.config) general;
           inherit (cfg.config) decoration;
           input = {
-            follow_mouse = if (cfg.config.input.follow_mouse == true) then 1 else 0;
+            follow_mouse =
+              if (cfg.config.input.follow_mouse == true)
+              then 1
+              else 0;
             inherit (cfg.config.input) kb_layout;
             inherit (cfg.config.input) numlock_by_default;
           };
         };
-        bind = lib.mapAttrsToList
-          (keybind: value:
-            let
-              args = if builtins.isString value then { dispatcher = value; flags = { }; } else value;
-            in
-            {
-              _args = [
+        bind =
+          lib.mapAttrsToList
+          (keybind: value: let
+            args =
+              if builtins.isString value
+              then {
+                dispatcher = value;
+                flags = {};
+              }
+              else value;
+          in {
+            _args =
+              [
                 keybind
                 (lib.generators.mkLuaInline args.dispatcher)
-              ] ++ lib.optional (args.flags != { }) args.flags;
-            })
+              ]
+              ++ lib.optional (args.flags != {}) args.flags;
+          })
           cfg.binds;
 
         on = {
@@ -181,10 +193,10 @@ in
               ''
               + lib.concatStringsSep "\n" (
                 lib.mapAttrsToList
-                  (
-                    name: value: "hl.env(${builtins.toJSON name}, ${builtins.toJSON value})"
-                  )
-                  cfg.env
+                (
+                  name: value: "hl.env(${builtins.toJSON name}, ${builtins.toJSON value})"
+                )
+                cfg.env
               )
               + "\n"
               + lib.concatMapStringsSep "\n" (program: "hl.exec_cmd(${builtins.toJSON program})") cfg.exec-once

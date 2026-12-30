@@ -1,5 +1,8 @@
-{ config, lib, ... }:
-let
+{
+  config,
+  lib,
+  ...
+}: let
   cfg = config.local.nvidia;
 
   laptopType = lib.types.submodule {
@@ -20,8 +23,7 @@ let
       };
     };
   };
-in
-{
+in {
   options.local.nvidia = {
     enable = lib.mkEnableOption "Enable Graphics";
 
@@ -32,12 +34,12 @@ in
 
     laptop = lib.mkOption {
       type = laptopType;
-      default = { };
+      default = {};
     };
   };
 
   config = lib.mkIf cfg.enable {
-    services.xserver.videoDrivers = [ "nvidia" ];
+    services.xserver.videoDrivers = ["nvidia"];
 
     hardware.graphics = {
       inherit (cfg) enable;
@@ -49,23 +51,21 @@ in
       inherit (cfg) open;
       nvidiaSettings = true;
       package =
-        if cfg.laptop.enable then
-          config.boot.kernelPackages.nvidiaPackages.stable
-        else
-          config.boot.kernelPackages.nvidiaPackages.beta;
+        if cfg.laptop.enable
+        then config.boot.kernelPackages.nvidiaPackages.stable
+        else config.boot.kernelPackages.nvidiaPackages.beta;
 
       prime =
-        if cfg.laptop.enable then
-          {
-            offload = {
-              enable = true;
-              enableOffloadCmd = true;
-            };
-            intelBusId = cfg.laptop.intel_bus_id;
-            nvidiaBusId = cfg.laptop.nvidia_bus_id;
-          }
-        else
-          { };
+        if cfg.laptop.enable
+        then {
+          offload = {
+            enable = true;
+            enableOffloadCmd = true;
+          };
+          intelBusId = cfg.laptop.intel_bus_id;
+          nvidiaBusId = cfg.laptop.nvidia_bus_id;
+        }
+        else {};
     };
 
     boot.kernelParams = lib.mkIf cfg.laptop.enable [

@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   networking = {
     useDHCP = false;
 

@@ -1,4 +1,8 @@
-{ lib, config, ... }: {
+{
+  lib,
+  config,
+  ...
+}: {
   services.searx = {
     enable = true;
     redisCreateLocally = true;
@@ -21,10 +25,10 @@
       search = {
         safe_search = 0;
         autocomplete = "duckduckgo";
-        formats = [ "html" ];
+        formats = ["html"];
       };
 
-      engines = lib.mapAttrsToList (name: value: { inherit name; } // value) {
+      engines = lib.mapAttrsToList (name: value: {inherit name;} // value) {
         # https://docs.searxng.org/user/configured_engines.html
 
         # === general ===

@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   local.zsh = {
     enable = true;
   };

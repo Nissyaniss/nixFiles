@@ -1,4 +1,4 @@
-{ config, ... }: {
+{config, ...}: {
   security.acme = {
     acceptTerms = true;
     defaults.email = "nissya@tutamail.com";
@@ -19,7 +19,6 @@
         "sonarr.shittydomain.company"
       ];
     };
-
   };
 
   # template because i'm dumb

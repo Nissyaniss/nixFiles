@@ -1,26 +1,27 @@
-{ pkgs
-, ...
-}:
-let
-  djlintPkgs = import (fetchTarball "https://github.com/r-ryantm/nixpkgs/archive/181d3c7cdf3cc2eacf86ac1b36a977015b91583e.tar.gz") { };
-in
 {
+  pkgs,
+  sources,
+  ...
+}: let
+  djlintPkgs = import (fetchTarball "https://github.com/r-ryantm/nixpkgs/archive/181d3c7cdf3cc2eacf86ac1b36a977015b91583e.tar.gz") {};
+  nib = pkgs.callPackage (sources.nib + "/nix/package.nix") {};
+in {
   local.sublime-text = {
     enable = true;
     font = "FiraCode Nerd Font Mono";
     icon-theme = "A File Icon.sublime-file-icons";
     package = pkgs.sublime4;
     plugins = {
-      "Language - French - Français" = { };
-      "A File Icon" = { };
+      "Language - French - Français" = {};
+      "A File Icon" = {};
       BracketHighlighter = {
         settings = {
           ignore_threshold = false;
         };
       };
-      Direnv = { };
-      "Color Scheme - Dracula Neue" = { };
-      "Dracula Color Scheme" = { };
+      Direnv = {};
+      "Color Scheme - Dracula Neue" = {};
+      "Dracula Color Scheme" = {};
       LSP = {
         settings = {
           lsp_code_actions_on_save = {
@@ -31,15 +32,9 @@ in
           lsp_format_on_save = true;
           show_inlay_hints = true;
           clients = {
-            nixd = {
-              enabled = true;
-              command = [ "${pkgs.nixd}/bin/nixd" ];
-              selector = "source.nix";
-              settings.nixd.formatting.command = [ "${pkgs.nixpkgs-fmt}/bin/nixpkgs-fmt" ];
-            };
             qmlls = {
               enabled = true;
-              command = [ "${pkgs.kdePackages.qtdeclarative}/bin/qmlls" ];
+              command = ["${pkgs.kdePackages.qtdeclarative}/bin/qmlls"];
               selector = "source.qml";
             };
             # phpantom = {
@@ -53,13 +48,24 @@ in
             #   command = [ "${pkgs.slint-lsp}/bin/slint-lsp" ];
             #   selector = "source.slint";
             # };
+            nib = {
+              enabled = true;
+              command = ["${nib}/bin/nib" "lsp"];
+              selector = "source.nix";
+              settings.nib = {
+                configuration = {
+                  eval."import-from-derivation" = true;
+                  format.command = ["${pkgs.alejandra}/bin/alejandra"];
+                };
+              };
+            };
           };
         };
       };
-      SFTP = { };
-      LSP-bash = { };
-      LSP-clangd = { };
-      LSP-css = { };
+      SFTP = {};
+      LSP-bash = {};
+      LSP-clangd = {};
+      LSP-css = {};
       LSP-html = {
         settings = {
           command = [
@@ -70,7 +76,7 @@ in
       };
       LSP-Tinymist = {
         settings = {
-          command = [ "${pkgs.tinymist}/bin/tinymist" ];
+          command = ["${pkgs.tinymist}/bin/tinymist"];
         };
       };
       "Pretty JSON" = {
@@ -78,22 +84,22 @@ in
           pretty_on_save = true;
         };
       };
-      LSP-typescript = { };
-      LSP-yaml = { };
-      "Package Control" = { };
-      TOML = { };
-      Nix = { };
-      LSP-lua = { };
-      LSP-pylsp = { };
+      LSP-typescript = {};
+      LSP-yaml = {};
+      "Package Control" = {};
+      TOML = {};
+      Nix = {};
+      LSP-lua = {};
+      LSP-pylsp = {};
       LSP-ruff = {
         settings = {
           server_path = "${pkgs.ruff}/bin/ruff";
         };
       };
-      Typst = { };
+      Typst = {};
       LSP-rust-analyzer = {
         settings = {
-          command = [ "rust-analyzer" ];
+          command = ["rust-analyzer"];
           settings = {
             rust-analyzer = {
               checkOnSave = true;
@@ -121,11 +127,11 @@ in
           };
         };
       };
-      QML = { };
+      QML = {};
     };
     keymap = [
       {
-        keys = [ "f2" ];
+        keys = ["f2"];
         command = "lsp_symbol_rename";
         context = [
           {
@@ -135,7 +141,7 @@ in
         ];
       }
       {
-        keys = [ "ctrl+." ];
+        keys = ["ctrl+."];
         command = "lsp_code_actions";
         context = [
           {
@@ -221,9 +227,10 @@ in
           in
 
 
-          pkgs.mkShellNoCC {
+          pkgs.mkShell {
             packages = with pkgs; [
-              nixd
+              nib
+              alejendra
               $1
             ];
           }

@@ -1,5 +1,4 @@
-{ ... }:
-{
+{...}: {
   wayland.windowManager.niri = {
     enable = true;
 
@@ -9,42 +8,42 @@
         default-column-width.proportion = 0.5;
         fullscreen-backdrop-color = "transparent";
       };
-      prefer-no-csd = { };
+      prefer-no-csd = {};
       hotkey-overlay = {
-        skip-at-startup = { };
+        skip-at-startup = {};
       };
       binds = {
         "Super+T" = {
           _props.repeat = false;
-          spawn = [ "wezterm" ];
+          spawn = ["wezterm"];
         };
-        "Mod+F".spawn = [ "zen-beta" ];
-        "Mod+C".close-window = { };
-        "Mod+Shift+WheelScrollUp".focus-column-left = { };
-        "Mod+Shift+WheelScrollDown".focus-column-right = { };
-        "Alt+Shift+WheelScrollUp".focus-column-left = { }; # i use both for the moment because i'm dumb
-        "Alt+Shift+WheelScrollDown".focus-column-right = { };
-        "Mod".release.spawn = [ "qs" "ipc" "call" "shell" "launcherActivate" ];
-        "Mod+L".spawn = [ "loginctl" "lock-session" ];
+        "Mod+F".spawn = ["zen-beta"];
+        "Mod+C".close-window = {};
+        "Mod+Shift+WheelScrollUp".focus-column-left = {};
+        "Mod+Shift+WheelScrollDown".focus-column-right = {};
+        "Alt+Shift+WheelScrollUp".focus-column-left = {}; # i use both for the moment because i'm dumb
+        "Alt+Shift+WheelScrollDown".focus-column-right = {};
+        "Mod".release.spawn = ["qs" "ipc" "call" "shell" "launcherActivate"];
+        "Mod+L".spawn = ["loginctl" "lock-session"];
         "Mod+Shift+S".spawn-sh = ''grim -g "$(slurp)" - | wl-copy -t image/png'';
-        "Mod+V".maximize-window-to-edges = { };
-        "Mod+Shift+F".fullscreen-window = { };
-        "Mod+P".spawn = [ "wleave" ];
+        "Mod+V".maximize-window-to-edges = {};
+        "Mod+Shift+F".fullscreen-window = {};
+        "Mod+P".spawn = ["wleave"];
         "XF86AudioPlay".spawn-sh = "playerctl play-pause";
         "XF86AudioNext".spawn-sh = "playerctl next";
         "XF86AudioPrev".spawn-sh = "playerctl previous";
-        "Super+W".toggle-window-floating = { };
+        "Super+W".toggle-window-floating = {};
       };
       input = {
-        focus-follows-mouse = { };
+        focus-follows-mouse = {};
         keyboard = {
-          numlock = { };
+          numlock = {};
         };
       };
       _children = [
         {
           output = {
-            _args = [ "DP-1" ];
+            _args = ["DP-1"];
             mode = "2560x1440@200.000";
             scale = 1.0;
             position._props = {
@@ -52,14 +51,14 @@
               y = 0;
             };
             hot-corners._children = [
-              { off = { }; }
+              {off = {};}
             ];
-            focus-at-startup = { };
+            focus-at-startup = {};
           };
         }
         {
           output = {
-            _args = [ "HDMI-A-1" ];
+            _args = ["HDMI-A-1"];
             mode = "1360x768@60";
             scale = 1.0;
             position._props = {
@@ -67,7 +66,7 @@
               y = 672;
             };
             hot-corners._children = [
-              { off = { }; }
+              {off = {};}
             ];
           };
         }
@@ -85,17 +84,15 @@
         "pear-desktop"
       ];
 
-      spawn-sh-at-startup =
-        ''
-          wleave --service &
-          until busctl --user status org.kde.StatusNotifierWatcher; do
-            sleep 0.2
-          done
-          vesktop --start-minimized &
-          blueman-applet &
-          element-desktop --hidden &
-        ''
-      ;
+      spawn-sh-at-startup = ''
+        wleave --service &
+        until busctl --user status org.kde.StatusNotifierWatcher; do
+          sleep 0.2
+        done
+        vesktop --start-minimized &
+        blueman-applet &
+        element-desktop --hidden &
+      '';
     };
   };
 }

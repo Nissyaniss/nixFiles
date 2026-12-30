@@ -1,5 +1,4 @@
-{ ... }:
-let
+{...}: let
   dispatchers = {
     exec = command: "hl.dsp.exec_cmd(${builtins.toJSON command})";
     focus = {
@@ -16,8 +15,7 @@ let
       move.workspace = workspace: "hl.dsp.window.move({ workspace = \"${workspace}\" })";
     };
   };
-in
-{
+in {
   local.hyprland = {
     enable = false;
 
@@ -75,7 +73,7 @@ in
       "SUPER + W" = dispatchers.window.float;
       "SUPER + SUPER_L" = {
         dispatcher = dispatchers.exec "qs ipc call shell launcherActivate";
-        flags = { release = true; };
+        flags = {release = true;};
       };
       "SUPER + P" = dispatchers.exec "wleave";
       "SUPER + SHIFT + F" = dispatchers.window.fullscreen "fullscreen";
@@ -83,6 +81,5 @@ in
       "XF86AudioNext" = dispatchers.exec "playerctl next";
       "XF86AudioPrev" = dispatchers.exec "playerctl previous";
     };
-
   };
 }

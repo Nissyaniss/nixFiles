@@ -1,17 +1,17 @@
-{ lib
-, config
-, sources
-, ...
-}:
-let
-  inherit (lib)
+{
+  lib,
+  config,
+  sources,
+  ...
+}: let
+  inherit
+    (lib)
     mkOption
     ;
   cfg = config.local.lazyvim;
 
   langTypes = lib.types.submodule (
-    { name, ... }:
-    {
+    {name, ...}: {
       options = {
         lang = mkOption {
           type = lib.types.str;
@@ -25,15 +25,14 @@ let
 
         formattersCommands = mkOption {
           type = lib.types.listOf lib.types.str;
-          default = [ ];
+          default = [];
         };
       };
     }
   );
 
   aliasType = lib.types.submodule (
-    { name, ... }:
-    {
+    {name, ...}: {
       options = {
         alias = mkOption {
           type = lib.types.str;
@@ -47,8 +46,7 @@ let
       };
     }
   );
-in
-{
+in {
   imports = [
     "${sources.lazyvim-nix}/nix/module.nix"
   ];
@@ -69,7 +67,8 @@ in
     programs.lazyvim = {
       inherit (cfg) enable;
       extras = {
-        lang = lib.attrsets.concatMapAttrs
+        lang =
+          lib.attrsets.concatMapAttrs
           (name: lang: {
             ${name}.enable = lang.enable;
           })
@@ -77,8 +76,9 @@ in
       };
       config = {
         autocmds = "${lib.concatMapAttrsStringSep "\n" (name: alias: ''
-          vim.cmd([[cnoreabbrev ${alias.command} ${name}]])
-        '') cfg.alias}";
+            vim.cmd([[cnoreabbrev ${alias.command} ${name}]])
+          '')
+          cfg.alias}";
       };
       plugins = {
         formatting = ''
@@ -88,8 +88,9 @@ in
             opts = {
               formatters_by_ft = {
               ${lib.concatMapAttrsStringSep "\n" (name: lang: ''
-                ${name} = { ${builtins.concatStringsSep " ," (map (x: ''"${x}"'') lang.formattersCommands)} },
-              '') cfg.lang}
+              ${name} = { ${builtins.concatStringsSep " ," (map (x: ''"${x}"'') lang.formattersCommands)} },
+            '')
+            cfg.lang}
               },
             },
           }

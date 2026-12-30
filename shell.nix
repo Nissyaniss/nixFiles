@@ -1,17 +1,17 @@
 let
   pkgs = import <nixpkgs> {
-    config = { };
-    overlays = [ ];
+    config = {};
+    overlays = [];
   };
 in
-
-pkgs.mkShellNoCC {
-  packages = with pkgs; [
-    statix
-    kdePackages.qtdeclarative
-    nixd
-    shfmt
-    prettier
-    nixpkgs-fmt
-  ];
-}
+  pkgs.mkShell {
+    packages = with pkgs; [
+      statix
+      kdePackages.qtdeclarative
+      nib
+      alejandra
+      shfmt
+      prettier
+      nixpkgs-fmt
+    ];
+  }

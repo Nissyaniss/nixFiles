@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   xdg = {
     mimeApps = {
       enable = true;
@@ -34,8 +33,8 @@
         pkgs.luciole
       ];
       config.common = {
-        default = [ "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+        default = ["gtk"];
+        "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       };
     };
 
@@ -47,8 +46,8 @@
       exec = "tutanota-desktop %U";
       icon = "tutanota-desktop";
       terminal = false;
-      categories = [ "Network" ];
-      mimeType = [ "x-scheme-handler/mailto" ];
+      categories = ["Network"];
+      mimeType = ["x-scheme-handler/mailto"];
       comment = "The desktop client for Tuta, the secure e-mail, calendar and drive service.";
     };
   };

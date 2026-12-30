@@ -1,5 +1,9 @@
-{ config, lib, hostName, ... }:
-let
+{
+  config,
+  lib,
+  hostName,
+  ...
+}: let
   cfg = config.local.zsh;
 
   oh-my-zshType = lib.types.submodule {
@@ -19,9 +23,7 @@ let
       };
     };
   };
-
-in
-{
+in {
   options.local.zsh = {
     enable = lib.mkEnableOption "Enable Zsh";
 
@@ -111,27 +113,26 @@ in
       siteFunctions = cfg.functions;
 
       initContent =
-        if cfg.starship.transient_prompt then
-          ''
-            function _transient_prompt_redraw() {
-              # Save the current Starship prompt state
-              local ORIGINAL_PROMPT="$PROMPT"
-              local ORIGINAL_RPROMPT="$RPROMPT"
+        if cfg.starship.transient_prompt
+        then ''
+          function _transient_prompt_redraw() {
+            # Save the current Starship prompt state
+            local ORIGINAL_PROMPT="$PROMPT"
+            local ORIGINAL_RPROMPT="$RPROMPT"
 
-              # Apply the transient profile and redraw the current line
-              PROMPT="$(starship prompt --profile transient)"
-              RPROMPT=""
-              zle reset-prompt
+            # Apply the transient profile and redraw the current line
+            PROMPT="$(starship prompt --profile transient)"
+            RPROMPT=""
+            zle reset-prompt
 
-              # Immediately restore the original state for the next command
-              PROMPT="$ORIGINAL_PROMPT"
-              RPROMPT="$ORIGINAL_RPROMPT"
-            }
+            # Immediately restore the original state for the next command
+            PROMPT="$ORIGINAL_PROMPT"
+            RPROMPT="$ORIGINAL_RPROMPT"
+          }
 
-            zle -N zle-line-finish _transient_prompt_redraw
-          ''
-        else
-          "";
+          zle -N zle-line-finish _transient_prompt_redraw
+        ''
+        else "";
     };
 
     programs.lsd.enable = cfg.lsd.enable;
@@ -142,7 +143,7 @@ in
     programs.zoxide = {
       enable = true;
       enableZshIntegration = true;
-      options = [ "--cmd cd" ];
+      options = ["--cmd cd"];
     };
 
     programs.carapace = {

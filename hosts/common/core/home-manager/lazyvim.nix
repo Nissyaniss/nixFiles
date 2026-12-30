@@ -1,6 +1,4 @@
-{ ...
-}:
-{
+{...}: {
   local.lazyvim = {
     enable = true;
     lang = {

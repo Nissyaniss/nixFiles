@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   programs.zellij = {
     enable = true;
 

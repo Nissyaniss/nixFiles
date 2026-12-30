@@ -1,4 +1,8 @@
-{ pkgs, sources, ... }: {
+{
+  pkgs,
+  sources,
+  ...
+}: {
   imports = [
     (import sources.stylix).homeModules.stylix
   ];

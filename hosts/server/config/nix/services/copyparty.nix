@@ -1,4 +1,9 @@
-{ pkgs, sources, config, ... }: {
+{
+  pkgs,
+  sources,
+  config,
+  ...
+}: {
   imports = [
     (sources.copyparty + "/contrib/nixos/modules/copyparty.nix")
   ];
@@ -29,10 +34,9 @@
       "/Nissya" = {
         path = "/mnt/copyparty";
         access = {
-          rwmd = [ "nissya" ];
+          rwmd = ["nissya"];
         };
       };
     };
-
   };
 }

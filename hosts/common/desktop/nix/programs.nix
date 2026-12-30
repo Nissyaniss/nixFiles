@@ -8,5 +8,5 @@ _: {
     enable = false;
   };
   programs.kdeconnect.enable = true;
-  security.pam.services.quickshell = { };
+  security.pam.services.quickshell = {};
 }

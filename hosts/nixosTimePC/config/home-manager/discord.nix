@@ -1,15 +1,14 @@
-{ sources
-, system
-, ...
-}:
-let
+{
+  sources,
+  system,
+  ...
+}: let
   nixcord = import sources.nixcord {
-    nixpkgs = sources.nixpkgs;
+    inherit (sources) nixpkgs;
     inherit system;
   };
-in
-{
-  imports = [ nixcord.homeModules.nixcord ];
+in {
+  imports = [nixcord.homeModules.nixcord];
 
   programs.nixcord = {
     enable = true;

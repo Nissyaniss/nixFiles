@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   users.users = {
     nissya = {
       isNormalUser = true;

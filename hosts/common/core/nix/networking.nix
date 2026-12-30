@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   networking = {
     nameservers = [
       "1.1.1.1" # Cloudflare
@@ -11,5 +11,4 @@
 
     dhcpcd.extraConfig = "nohook resolv.conf";
   };
-
 }

@@ -1,16 +1,15 @@
-{ lib
-, sources
-, osConfig
-, pkgs
-, ...
-}:
-let
-  pear-desktop-nix = sources.pear-desktop-nix;
-in
 {
+  lib,
+  sources,
+  osConfig,
+  pkgs,
+  ...
+}: let
+  pear-desktop-nix = sources.pear-desktop-nix;
+in {
   imports = [
     (import "${pear-desktop-nix}/nix/homeManagerModule" {
-      pearLib = import "${pear-desktop-nix}/nix/lib" { inherit lib; };
+      pearLib = import "${pear-desktop-nix}/nix/lib" {inherit lib;};
     })
   ];
 
@@ -18,20 +17,20 @@ in
     enable = true;
     settings = {
       listenbrainz-token-file = osConfig.age.secrets.listenbrainz-token.path;
-      player-whitelist = [ "YoutubeMusic" ];
+      player-whitelist = ["YoutubeMusic"];
     };
   };
 
   programs.pear-desktop = {
     enable = true;
-    package = (pkgs.pear-desktop.overrideAttrs {
+    package = pkgs.pear-desktop.overrideAttrs {
       src = pkgs.fetchFromGitHub {
         owner = "Nissyaniss";
         repo = "pear-desktop";
         rev = "fix-maximize-hidden";
         hash = "sha256-BAhhgRYcBsvYvh09YSMThajezFUgqpYR4yIM7GGg2qM=";
       };
-    });
+    };
     options = {
       likeButtons = "hide";
       removeUpgradeButton = true;
@@ -90,5 +89,4 @@ in
       };
     };
   };
-
 }

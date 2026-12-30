@@ -1,16 +1,16 @@
-{ lib
-, pkgs
-, config
-, ...
-}:
-let
-  inherit (lib)
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}: let
+  inherit
+    (lib)
     mkEnableOption
     mkOption
     mkPackageOption
     types
     literalExpression
-
     optionalAttrs
     filterAttrs
     concatMapAttrs
@@ -20,10 +20,11 @@ let
   cfg = config.local.sublime-text;
 
   defaultSublime = {
-    home.packages = [ cfg.package ];
-    xdg.configFile = {
-      "${userConfigDirectory}/Preferences.sublime-settings".source =
-        jsonFormat.generate "sublime-text-settings"
+    home.packages = [cfg.package];
+    xdg.configFile =
+      {
+        "${userConfigDirectory}/Preferences.sublime-settings".source =
+          jsonFormat.generate "sublime-text-settings"
           (
             (optionalAttrs (cfg.font != null) {
               font_face = cfg.font;
@@ -36,13 +37,13 @@ let
             }
             // cfg.settings
           );
-      "${userConfigDirectory}/Default (Linux).sublime-keymap".source =
-        jsonFormat.generate "sublime-text-keymap" cfg.keymap;
-      "${userConfigDirectory}/Package Control.sublime-settings".source =
-        jsonFormat.generate "sublime-text-package-control"
+        "${userConfigDirectory}/Default (Linux).sublime-keymap".source =
+          jsonFormat.generate "sublime-text-keymap" cfg.keymap;
+        "${userConfigDirectory}/Package Control.sublime-settings".source =
+          jsonFormat.generate "sublime-text-package-control"
           {
             bootstrapped = true;
-            in_process_packages = [ ];
+            in_process_packages = [];
             installed_packages = builtins.attrNames (filterAttrs (_: plugin: plugin.managed) cfg.plugins);
             repositories = unique (
               builtins.filter (repo: repo != null) (
@@ -50,38 +51,37 @@ let
               )
             );
           };
-    }
-    // (concatMapAttrs
-      (name: plugin: {
-        "${userConfigDirectory}/${name}.sublime-settings".source =
-          jsonFormat.generate "sublime-text-settings-${name}" plugin.settings;
-      })
-      (filterAttrs (_: plugin: plugin.settings != { }) cfg.plugins))
-    // (concatMapAttrs
-      (
-        packageName: plugin:
-          concatMapAttrs
+      }
+      // (concatMapAttrs
+        (name: plugin: {
+          "${userConfigDirectory}/${name}.sublime-settings".source =
+            jsonFormat.generate "sublime-text-settings-${name}" plugin.settings;
+        })
+        (filterAttrs (_: plugin: plugin.settings != {}) cfg.plugins))
+      // (concatMapAttrs
+        (
+          packageName: plugin:
+            concatMapAttrs
             (name: value: {
               "${configDirectory}/${packageName}/${name}".source = value;
             })
             plugin.overrides
-      )
-      (filterAttrs (_: plugin: plugin.overrides != { }) cfg.plugins))
-    // (concatMapAttrs
-      (name: build-system: {
-        "${userConfigDirectory}/${name}.sublime-build".source =
-          jsonFormat.generate "sublime-text-build-${name}" build-system;
-      })
-      cfg.build-systems)
-    // (concatMapAttrs
-      (name: syntax: {
-        "${userConfigDirectory}/${name}.sublime-syntax".source = syntax;
-      })
-      cfg.syntaxes)
-    // (concatMapAttrs
-      (name: snippet: {
-        "${userConfigDirectory}/${name}.sublime-snippet".text =
-          "
+        )
+        (filterAttrs (_: plugin: plugin.overrides != {}) cfg.plugins))
+      // (concatMapAttrs
+        (name: build-system: {
+          "${userConfigDirectory}/${name}.sublime-build".source =
+            jsonFormat.generate "sublime-text-build-${name}" build-system;
+        })
+        cfg.build-systems)
+      // (concatMapAttrs
+        (name: syntax: {
+          "${userConfigDirectory}/${name}.sublime-syntax".source = syntax;
+        })
+        cfg.syntaxes)
+      // (concatMapAttrs
+        (name: snippet: {
+            "${userConfigDirectory}/${name}.sublime-snippet".text = "
           <snippet>
             <content><![CDATA[${snippet.content}]]></content>
             <tabTrigger>${snippet.tabTrigger}</tabTrigger>
@@ -89,25 +89,25 @@ let
             <description>${snippet.description}</description>
           </snippet>
         ";
-      })
-      cfg.snippets)
-    // (concatMapAttrs
-      (name: value: {
-        "${userConfigDirectory}/${name}.sublime-syntax".source = pkgs.fetchurl {
-          url = value.sourceSyntax;
-          hash = value.hashSyntax;
-        };
-        "${userConfigDirectory}/${name}.tmPreferences".source = pkgs.fetchurl {
-          url = value.sourcePref;
-          hash = value.hashPref;
-        };
-      })
-      cfg.customSyntax);
+          })
+        cfg.snippets)
+      // (concatMapAttrs
+        (name: value: {
+          "${userConfigDirectory}/${name}.sublime-syntax".source = pkgs.fetchurl {
+            url = value.sourceSyntax;
+            hash = value.hashSyntax;
+          };
+          "${userConfigDirectory}/${name}.tmPreferences".source = pkgs.fetchurl {
+            url = value.sourcePref;
+            hash = value.hashPref;
+          };
+        })
+        cfg.customSyntax);
   };
 
   configDirectory = "sublime-text/Packages";
   userConfigDirectory = "${configDirectory}/User";
-  jsonFormat = pkgs.formats.json { };
+  jsonFormat = pkgs.formats.json {};
 
   customSyntaxOptions = types.submodule {
     options = {
@@ -149,14 +149,14 @@ let
       };
       settings = mkOption {
         inherit (jsonFormat) type;
-        default = { };
+        default = {};
         description = ''
           The plugin's settings.
         '';
       };
       overrides = mkOption {
         type = with types; attrsOf path;
-        default = { };
+        default = {};
         description = ''
           Files to override in a plugin.
         '';
@@ -199,15 +199,14 @@ let
       };
     };
   });
-in
-{
+in {
   options.local.sublime-text = {
     enable = mkEnableOption "Sublime Text 4";
-    package = mkPackageOption pkgs "sublime4" { };
+    package = mkPackageOption pkgs "sublime4" {};
 
     settings = mkOption {
       inherit (jsonFormat) type;
-      default = { };
+      default = {};
       example = literalExpression ''
         {
           theme = "Adaptive.sublime-theme";
@@ -228,7 +227,7 @@ in
     };
     keymap = mkOption {
       inherit (jsonFormat) type;
-      default = [ ];
+      default = [];
       example = ''
         [
           {
@@ -246,11 +245,11 @@ in
     };
     build-systems = mkOption {
       inherit (jsonFormat) type;
-      default = { };
+      default = {};
     };
     syntaxes = mkOption {
       type = with types; attrsOf path;
-      default = { };
+      default = {};
     };
     plugins = mkOption {
       type = types.attrsOf pluginOptions;
@@ -290,12 +289,13 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable (defaultSublime // {
-    # because otherwise it breaks sublime_merge_path
-    home.activation = {
-      removeSublimeCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run rm -f "${config.xdg.cacheHome}/sublime-text/Cache/Default/Startup.cache"
-      '';
-    };
-  });
+  config = lib.mkIf cfg.enable (defaultSublime
+    // {
+      # because otherwise it breaks sublime_merge_path
+      home.activation = {
+        removeSublimeCache = lib.hm.dag.entryAfter ["writeBoundary"] ''
+          run rm -f "${config.xdg.cacheHome}/sublime-text/Cache/Default/Startup.cache"
+        '';
+      };
+    });
 }

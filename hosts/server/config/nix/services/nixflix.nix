@@ -1,9 +1,11 @@
-{ pkgs, sources, config, ... }:
-let
-  nixflix = import sources.nixflix { inherit pkgs; };
-in
 {
-
+  pkgs,
+  sources,
+  config,
+  ...
+}: let
+  nixflix = import sources.nixflix {inherit pkgs;};
+in {
   imports = [
     nixflix.nixosModules.default
   ];
@@ -16,7 +18,7 @@ in
     enable = true;
     mediaDir = "/mnt/media";
     stateDir = "/mnt/.state";
-    mediaUsers = [ "nissya" ];
+    mediaUsers = ["nissya"];
 
     theme = {
       enable = true;
@@ -104,7 +106,6 @@ in
             baseUrl = "https://www.limetorrents.fun/";
           }
         ];
-
       };
     };
 
@@ -163,7 +164,6 @@ in
         password._secret = config.age.secrets."nixflix/soulseek/password".path;
       };
     };
-
 
     aurral = {
       enable = true;

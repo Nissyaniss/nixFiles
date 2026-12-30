@@ -1,9 +1,9 @@
-{ config
-, lib
-, pkgs
-, ...
-}:
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   cfg = config.local.sddm;
 
   setupScript = lib.types.submodule {
@@ -33,8 +33,7 @@ let
       };
     };
   };
-in
-{
+in {
   options.local.sddm = {
     enable = lib.mkEnableOption "Enable SDDM";
 
@@ -50,7 +49,7 @@ in
 
     setupScript = lib.mkOption {
       type = lib.types.listOf setupScript;
-      default = [ ];
+      default = [];
     };
   };
 
@@ -59,26 +58,26 @@ in
       enable = true;
       wayland.enable = true;
       inherit (cfg) theme;
-      extraPackages = [ cfg.themePackage ];
+      extraPackages = [cfg.themePackage];
       settings = {
         General = {
           InputMethod = "";
         };
       };
     };
-    services.xserver.displayManager.setupCommands = lib.concatMapStrings
+    services.xserver.displayManager.setupCommands =
+      lib.concatMapStrings
       (
         item:
-        if item.deactivate == true then
-          ''
+          if item.deactivate == true
+          then ''
             ${pkgs.xrandr}/bin/xrandr --output ${item.monitor} --off
           ''
-        else if item.primary == true then
-          ''
+          else if item.primary == true
+          then ''
             ${pkgs.xrandr}/bin/xrandr --output ${item.monitor} --primary --mode ${item.resolution} --rate ${toString item.refreshRate} --rotate normal
           ''
-        else
-          ''
+          else ''
             ${pkgs.xrandr}/bin/xrandr --output ${item.monitor} --mode ${item.resolution} --rate ${toString item.refreshRate} --rotate normal
           ''
       )

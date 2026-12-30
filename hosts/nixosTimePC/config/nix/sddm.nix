@@ -1,5 +1,4 @@
-{ ... }:
-{
+{...}: {
   local.sddm = {
     enable = true;
 

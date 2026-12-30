@@ -77,6 +77,19 @@
       "url": "https://api.github.com/repos/noctalia-dev/luciole/tarball/refs/tags/v1.3.0",
       "hash": "sha256-gYDbi+9Ljy+xsvdeybLBd1XZ0yYAG3+ZpbOVKqJK5lQ="
     },
+    "nib": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "manic-systems",
+        "repo": "nib"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
+      "url": "https://github.com/manic-systems/nib/archive/40ff5aa02bc99da986bdfddbb3b9435e524523cf.tar.gz",
+      "hash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk="
+    },
     "nixcord": {
       "type": "Git",
       "repository": {

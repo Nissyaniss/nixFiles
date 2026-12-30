@@ -1,9 +1,9 @@
 # Theme comes from https://github.com/facelessuser/merge-dracula-theme and https://github.com/facelessuser/sublime-dracula-scheme
-{ lib
-, config
-, ...
-}:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   cfg = config.local.sublime-merge;
 
   linkInto = source: {
@@ -11,8 +11,7 @@ let
     recursive = true;
     force = true;
   };
-in
-{
+in {
   options.local.sublime-merge.enable = lib.mkEnableOption "the Dracula theme for Sublime Merge";
 
   config = lib.mkIf cfg.enable {

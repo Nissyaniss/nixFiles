@@ -1,0 +1,5 @@
+[eval]
+configurations = [
+  "(import ./system.nix).nixosTimePC",
+  "(import ./system.nix).server",
+]

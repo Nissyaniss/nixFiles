@@ -1,16 +1,16 @@
-{ pkgs
-, sources
-, system
-, ...
-}:
-let
+{
+  pkgs,
+  sources,
+  system,
+  ...
+}: let
   zen = sources.zen-browser-flake;
   zen-hm-module = import "${zen}/hm-module" {
     name = "beta";
     home-manager = sources.home-manager;
     self = {
       outPath = zen.outPath;
-      packages.${system} = import "${zen}/default.nix" { inherit pkgs; };
+      packages.${system} = import "${zen}/default.nix" {inherit pkgs;};
     };
   };
 
@@ -20,19 +20,18 @@ let
       installation_mode = "force_installed";
     }
   );
-in
-{
+in {
   imports = [
     zen-hm-module
   ];
 
-  stylix.targets.zen-browser.profileNames = [ "default" ];
+  stylix.targets.zen-browser.profileNames = ["default"];
 
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
 
-    languagePacks = [ "en" ];
+    languagePacks = ["en"];
     policies = {
       DisableTelemetry = true;
       DisablePocket = true;
@@ -57,7 +56,6 @@ in
           {
             Name = "StartPage";
             URLTemplate = "https://search.shittydomain.company/search?q={searchTerms}&category_general=1&language=auto&time_range=&safesearch=0&theme=simple";
-
           }
           {
             Name = "Nix Packages";
@@ -110,5 +108,4 @@ in
       };
     };
   };
-
 }
